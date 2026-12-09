@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multifunkční hala – Rezervační a ERP systém (TO-BE)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-badge">TO-BE</div>
+      <div>
+        <h1>Multifunkční hala – Rezervační a ERP portál</h1>
+        <p class="subtitle">Prototyp procesu pronájmu externím subjektům (Pásler, Vaněk)</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-reset-demo" class="btn btn-secondary" title="Obnovit výchozí ukázková data">
+        Resetovat demo data
+      </button>
+    </div>
+  </header>
 
+  <nav class="role-tabs" aria-label="Přepínač rolí (BPMN drah)">
+    <button class="role-tab active" data-role="tenant">
+      <span class="role-dot dot-tenant"></span>
+      Externí nájemce
+      <span class="badge" id="badge-tenant">0</span>
+    </button>
+    <button class="role-tab" data-role="erp">
+      <span class="role-dot dot-erp"></span>
+      Rezervační a ERP systém
+      <span class="badge" id="badge-erp">0</span>
+    </button>
+    <button class="role-tab" data-role="manager">
+      <span class="role-dot dot-manager"></span>
+      Manažer provozu
+      <span class="badge" id="badge-manager">0</span>
+    </button>
+    <button class="role-tab" data-role="iceman">
+      <span class="role-dot dot-iceman"></span>
+      Hlavní ledař (Tablet IP65)
+      <span class="badge" id="badge-iceman">0</span>
+    </button>
+    <button class="role-tab" data-role="accountant">
+      <span class="role-dot dot-accountant"></span>
+      Klubový účetní
+      <span class="badge" id="badge-accountant">0</span>
+    </button>
+  </nav>
+
+  <main class="layout">
+    <!-- Levý/hlavní sloupec pro aktivní roli -->
+    <section class="main-panel" id="role-content"></section>
+
+    <!-- Pravý sloupec: BPMN Process Tracker & Audit log -->
+    <aside class="side-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Průběh procesu (BPMN Tracker)</h2>
+        </div>
+        <div class="card-body">
+          <label class="field-label" for="tracker-select">Sledovaná rezervace:</label>
+          <select id="tracker-select" class="input"></select>
+          <div id="bpmn-tracker" class="tracker-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Systémový log &amp; Message Flow</h2>
+        </div>
+        <div class="card-body">
+          <div id="audit-log" class="audit-log"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
